@@ -1,4 +1,5 @@
 ###### Vertx Unit 
+目标：将原来的spock测试中有用到sleep（固定时间）用vertx.unit异步测试取代．并且尽量让vertx.unit的格式像spock
 ##### 1. Writing a test suite 
 将suite.test套在你要测试的地方，spock中就是when: 后面所执行的语句 
 

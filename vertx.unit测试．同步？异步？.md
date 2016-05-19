@@ -13,4 +13,60 @@
 比如去取款机取钱，比如浏览百度事实热点
 
 ##### Vertx.unit 
-    
+下面两个例子做对比．
+ Spock测试：　
+	
+        def “当采集器没有在线，配置失败且提示”(){ 
+	    setup: 
+	    def result = [:] 
+	    Map map = [sId:”00000002”, type:35072, hId:1, source:”mtConfig”] 
+	
+	    when: 
+		    vertx.eventBus().consumer(“myConfig.Address”){ msg → 
+		    	result.putAll(msg.body() as Map) 
+		    } 
+		    sendConfigurationCommandToServer(map) 
+		    sleep(500) 
+
+	    then: 
+	    result.Status == 'fail' 
+	    result.error == [cn:'请求的采集器未在线【sId= 00000002】！', en: 'Sampler offline【sId= 00000002】！'] 
+        } 
+
+Vertx.Unit测试 (Spock化写法): 
+
+        def “当采集器没有在线，配置失败且提示”(){ 
+	    setup: 
+	    def suite = TestSuite.Create(“unit测试”) 
+	    def result = [:] 
+	    Map map = [sId:”00000002”, type:35072, hId:1, source:”mtConfig”] 
+	    def suiteResult 
+
+	    when: 
+	    suite.Test(“unit测试”){context → 
+	    	def  async = context.async() 
+		      vertx.eventBus().consumer(“myConfig.Address”){ msg → 
+			  result.putAll(msg.body() as Map) 
+			　async.complete() 
+		  } 
+		  sendConfigurationCommandToServer(map) 
+		  async.awaitSuccess(2000) 
+	    } 
+	    suiteResult = suiteRun(suite) 
+
+	    then: 
+	    suiteResult 
+	    result.Status == 'fail'
+	    result.error == [cn:'请求的采集器未在线【sId= 00000002】！', en: 'Sampler offline【sId= 00000002】！']
+        }
+
+        boolean suiteRun(TestSuite suite){ 
+	        TestCompletion completion 
+	        completion = suite.run() 
+	        completion.await(5000) 
+	        completion.isSucceeded() 
+        } 
+
+留一个问题：同步，异步，并发，并行．各是什么意思？　有什么区别？
+
+**谢谢大家听我的分享**

@@ -27,7 +27,7 @@
 
 讲vertx.unit之前，先简单介绍下Vertx
 
-##### 2. Vertx
+##### 2. [ Vertx](http://vertx.io/)
 当我们一打开vertx的官网，我们会看到一个加大的**Scale**和下面这句话：
 ＂Vert.x is event driven and non blocking. This means your app can handle a lot of concurrency using a small number of kernel threads.＂ Vert.x是事件驱动的，非阻塞的．这就意味着你的app可以用少的线程处理很多并发的事件． 
 
@@ -41,7 +41,7 @@
 
 　
 　
-##### 3. Vertx.unit 
+##### 3. [Vertx.unit](http://vertx.io/docs/vertx-unit/groovy/)
 "Vert.x-Unit is an unit testing tool-kit especially design to work well with asynchronous code." Vertx.unit是一个做单元测试的工具包，且对异步友好，天生自带测异步代码的属性．
 	
 Vertx.Unit测试的套路与模板: 
@@ -61,9 +61,14 @@ Vertx.Unit测试的套路与模板:
 
          then:
             expected result 
-      } 
-    void "test2"(){...async.complete()...} 
-    void "test3"(){...async.complete()...} 
+      } ---------------------------------- 3rd done
+    void "test2"(){...async.complete()...} 2nd done
+    void "test3"(){...async.complete()...} 1st done
+
+
+##### 4. 优化后的结果
+* 用vertx.unit来优化异步测试代码． 测试的速度快了很多；
+* 因等待时间不够而发生的错误基本可以避免，测试更加的稳定．
 
 
 

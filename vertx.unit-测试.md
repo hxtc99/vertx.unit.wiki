@@ -28,7 +28,7 @@
 讲vertx.unit之前，先简单介绍下Vertx
 
 ##### 2. [ Vertx](http://vertx.io/)
-当我们一打开vertx的官网，我们会看到一个加大的**Scale**和下面这句话：
+当我们一打开vertx的官网，我们会看到下面这句话：
 ＂Vert.x is event driven and non blocking. This means your app can handle a lot of concurrency using a small number of kernel threads.＂ Vert.x是事件驱动的，非阻塞的．这就意味着你的app可以用少的线程处理很多并发的事件． 
 
 ![vertx component](http://allegro.tech/img/articles/2015-11-06-real-time-web-application-with-websockets-and-vert.x/vertx_architecture.png)　
